@@ -1,10 +1,12 @@
-import easyocr
-import numpy as np
+# modules/ocr.py
+# OCR is no longer used — vision LLM reads image directly
+# Kept for compatibility in case other team members import it
 
-reader = easyocr.Reader(['en'], gpu=False)
+from PIL import Image
 
-def extract_text(image):
-    image_np = np.array(image)
-    results = reader.readtext(image_np)
-    text = "\n".join([res[1] for res in results])
-    return text
+def extract_text(image) -> str:
+    """
+    This function is kept for backward compatibility.
+    The app now passes images directly to the vision LLM in llm.py.
+    """
+    return ""
